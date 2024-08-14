@@ -92,6 +92,7 @@ func TestLocalSocketSurface(t *testing.T) {
 		commands.Version,
 		commands.QueryLighthouse,
 		commands.Reload,
+		commands.Stop,
 		commands.LogLevel,
 		commands.LogFormat,
 		commands.ChangeRemote,

@@ -138,6 +138,19 @@ func attachCommands(l *slog.Logger, c *config.C, reg *commands.Registry, f *Inte
 	})
 
 	reg.Register(&commands.Command{
+		Name:             commands.Stop,
+		ShortDescription: "Shuts down nebula",
+		// The line goes out before the shutdown for the same reason reload's does: stopping
+		// ends the session that asked.
+		Run: func(fs any, a []string) (commands.Result, error) {
+			return commands.Did("Stopping"), nil
+		},
+		Then: func() commands.Result {
+			return runStop(f)
+		},
+	})
+
+	reg.Register(&commands.Command{
 		Name:             commands.LogLevel,
 		ShortDescription: "Gets or sets the current log level",
 		Run: func(fs any, a []string) (commands.Result, error) {
@@ -625,6 +638,17 @@ func textDeviceInfo(d deviceInfo, w io.Writer) error {
 
 // runReload reloads the config and reports how it went. A reload that failed is a
 // refusal, exit 1 over ssh; one that merely needs a restart is not.
+// runStop tears the daemon down the way a signal does. Raising SIGTERM would be unix
+// only; this is the call the signal handler ends up in.
+func runStop(f *Interface) commands.Result {
+	if f.triggerShutdown == nil {
+		return commands.Failed("nebula is not running")
+	}
+
+	f.triggerShutdown()
+	return commands.Nothing()
+}
+
 func runReload(l *slog.Logger, c *config.C) commands.Result {
 	res := c.ReloadConfig()
 	res.Log(l)

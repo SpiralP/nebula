@@ -25,5 +25,6 @@ const (
 	PrintTunnel           Name = "print-tunnel"
 	QueryLighthouse       Name = "query-lighthouse"
 	Reload                Name = "reload"
+	Stop                  Name = "stop"
 	Version               Name = "version"
 )

@@ -140,6 +140,14 @@ reload
     	outputs as json
   -pretty
     	pretty prints json, assumes -json
+stop
+  short: Shuts down nebula
+  help: 
+  flags:
+  -json
+    	outputs as json
+  -pretty
+    	pretty prints json, assumes -json
 version
   short: Prints the currently running version of nebula
   help: 
