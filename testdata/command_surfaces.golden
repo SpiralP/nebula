@@ -98,6 +98,14 @@ log-level
     	outputs as json
   -pretty
     	pretty prints json, assumes -json
+mermaid
+  short: Outputs a mermaid diagram of the current network
+  help: 
+  flags:
+  -json
+    	outputs as json
+  -pretty
+    	pretty prints json, assumes -json
 print-cert
   short: Prints the current certificate being used or the certificate for the provided vpn addr
   help: 

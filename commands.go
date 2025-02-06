@@ -151,6 +151,15 @@ func attachCommands(l *slog.Logger, c *config.C, reg *commands.Registry, f *Inte
 	})
 
 	reg.Register(&commands.Command{
+		Name:             commands.Mermaid,
+		ShortDescription: "Outputs a mermaid diagram of the current network",
+		Run: func(fs any, a []string) (commands.Result, error) {
+			return commands.Value(RenderHostmaps(f)), nil
+		},
+		Text: commands.Typed(textMermaid),
+	})
+
+	reg.Register(&commands.Command{
 		Name:             commands.LogLevel,
 		ShortDescription: "Gets or sets the current log level",
 		Run: func(fs any, a []string) (commands.Result, error) {
@@ -638,6 +647,12 @@ func textDeviceInfo(d deviceInfo, w io.Writer) error {
 
 // runReload reloads the config and reports how it went. A reload that failed is a
 // refusal, exit 1 over ssh; one that merely needs a restart is not.
+// textMermaid writes the diagram as it is: the string already ends in a newline.
+func textMermaid(diagram string, w io.Writer) error {
+	_, err := io.WriteString(w, diagram)
+	return err
+}
+
 // runStop tears the daemon down the way a signal does. Raising SIGTERM would be unix
 // only; this is the call the signal handler ends up in.
 func runStop(f *Interface) commands.Result {

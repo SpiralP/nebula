@@ -20,6 +20,7 @@ const (
 	LogFormat             Name = "log-format"
 	LogLevel              Name = "log-level"
 	Logout                Name = "logout"
+	Mermaid               Name = "mermaid"
 	PrintCert             Name = "print-cert"
 	PrintRelays           Name = "print-relays"
 	PrintTunnel           Name = "print-tunnel"
