@@ -154,9 +154,18 @@ func attachCommands(l *slog.Logger, c *config.C, reg *commands.Registry, f *Inte
 		Name:             commands.Mermaid,
 		ShortDescription: "Outputs a mermaid diagram of the current network",
 		Run: func(fs any, a []string) (commands.Result, error) {
-			return commands.Value(RenderHostmaps(f)), nil
+			return commands.Value(RenderHostmaps(true, f)), nil
 		},
-		Text: commands.Typed(textMermaid),
+		Text: commands.Typed(textDiagram),
+	})
+
+	reg.Register(&commands.Command{
+		Name:             commands.Dot,
+		ShortDescription: "Outputs a dot diagram of the current network",
+		Run: func(fs any, a []string) (commands.Result, error) {
+			return commands.Value(RenderHostmaps(false, f)), nil
+		},
+		Text: commands.Typed(textDiagram),
 	})
 
 	reg.Register(&commands.Command{
@@ -647,8 +656,8 @@ func textDeviceInfo(d deviceInfo, w io.Writer) error {
 
 // runReload reloads the config and reports how it went. A reload that failed is a
 // refusal, exit 1 over ssh; one that merely needs a restart is not.
-// textMermaid writes the diagram as it is: the string already ends in a newline.
-func textMermaid(diagram string, w io.Writer) error {
+// textDiagram writes a mermaid or dot diagram as it is: the string already ends in a newline.
+func textDiagram(diagram string, w io.Writer) error {
 	_, err := io.WriteString(w, diagram)
 	return err
 }

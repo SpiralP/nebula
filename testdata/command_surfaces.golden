@@ -36,6 +36,14 @@ device-info
     	outputs as json
   -pretty
     	pretty prints json, assumes -json
+dot
+  short: Outputs a dot diagram of the current network
+  help: 
+  flags:
+  -json
+    	outputs as json
+  -pretty
+    	pretty prints json, assumes -json
 help
   short: prints available commands or help <command> for specific usage info
   help: 

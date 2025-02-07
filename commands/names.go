@@ -12,6 +12,7 @@ const (
 	CloseTunnel           Name = "close-tunnel"
 	CreateTunnel          Name = "create-tunnel"
 	DeviceInfo            Name = "device-info"
+	Dot                   Name = "dot"
 	Help                  Name = "help"
 	Identity              Name = "identity"
 	ListHostmap           Name = "list-hostmap"
