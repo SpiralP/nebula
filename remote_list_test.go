@@ -407,10 +407,10 @@ func TestRemoteList_SetFiltersBeforeCap(t *testing.T) {
 
 	// MaxRemotes denied addrs first, then the only allowed one, then enough allowed to exceed the cap
 	var v4 []*V4AddrPort
-	for i := 0; i < MaxRemotes; i++ {
+	for i := range MaxRemotes {
 		v4 = append(v4, newIp4AndPortFromString(fmt.Sprintf("172.17.0.%d:4242", i+1)))
 	}
-	for i := 0; i < MaxRemotes+1; i++ {
+	for i := range MaxRemotes + 1 {
 		v4 = append(v4, newIp4AndPortFromString(fmt.Sprintf("70.199.182.%d:4242", i+1)))
 	}
 	rl.unlockedSetV4(owner, owner, v4, func(_ netip.Addr, a *V4AddrPort) bool {
@@ -418,10 +418,10 @@ func TestRemoteList_SetFiltersBeforeCap(t *testing.T) {
 	})
 
 	var v6 []*V6AddrPort
-	for i := 0; i < MaxRemotes; i++ {
+	for i := range MaxRemotes {
 		v6 = append(v6, newIp6AndPortFromString(fmt.Sprintf("[fd00::%d]:4242", i+1)))
 	}
-	for i := 0; i < MaxRemotes+1; i++ {
+	for i := range MaxRemotes + 1 {
 		v6 = append(v6, newIp6AndPortFromString(fmt.Sprintf("[2001:db8::%d]:4242", i+1)))
 	}
 	rl.unlockedSetV6(owner, owner, v6, func(_ netip.Addr, a *V6AddrPort) bool {

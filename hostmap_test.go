@@ -336,8 +336,8 @@ func TestHostMap_MaxHostInfosPerVpnIp_MultipleVpnAddrs(t *testing.T) {
 		hostinfos = append(hostinfos, &HostInfo{vpnAddrs: []netip.Addr{a, b}, localIndexId: uint32(i + 1)})
 	}
 	// Add oldest first (highest index in our slice) so the very first one added is the overflow victim.
-	for i := len(hostinfos) - 1; i >= 0; i-- {
-		hm.unlockedAddHostInfo(hostinfos[i], f)
+	for _, hostinfo := range slices.Backward(hostinfos) {
+		hm.unlockedAddHostInfo(hostinfo, f)
 	}
 
 	oldest := hostinfos[len(hostinfos)-1]

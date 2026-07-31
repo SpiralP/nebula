@@ -65,8 +65,7 @@ func (a *infoAPI) identity(given, pem bool) http.HandlerFunc {
 		crt, fingerprint, err := lookupIdentity(a.f, r.PathValue("addr"), given)
 		if err != nil {
 			status := http.StatusBadRequest
-			var le *lookupError
-			if errors.As(err, &le) {
+			if le, ok := errors.AsType[*lookupError](err); ok {
 				switch le.kind {
 				case lookupNoTunnel:
 					status = http.StatusNotFound

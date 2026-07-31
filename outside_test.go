@@ -322,8 +322,8 @@ func Test_newPacket_v6(t *testing.T) {
 
 	ah := layers.IPSecAH{
 		AuthenticationData: []byte{0xde, 0xad, 0xbe, 0xef, 0xde, 0xad, 0xbe, 0xef},
-	}
-	ah.NextHeader = layers.IPProtocolUDP
+
+		NextHeader: layers.IPProtocolUDP}
 
 	udpHeader := []byte{
 		0x8d, 0x1b, // Source port 36123
